@@ -1,0 +1,457 @@
+/* Final Elevax inbox overrides.
+   Loaded after globals.css so the chat lane is not pushed back to the old centered layout. */
+
+.app-shell--inbox .thread-messages {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  padding-bottom: 24px !important;
+  scroll-padding-bottom: 24px !important;
+}
+
+.app-shell--inbox .thread-messages-content,
+.app-shell--inbox .thread-message-item,
+.app-shell--inbox .thread-message-item .msg-row {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.app-shell--inbox .thread-messages-content::after {
+  content: "" !important;
+  display: block !important;
+  flex: 0 0 14px !important;
+  min-height: 14px !important;
+}
+
+.app-shell--inbox .conv-item {
+  content-visibility: visible !important;
+  contain: none !important;
+  contain-intrinsic-size: auto !important;
+}
+
+.app-shell--inbox .thread-message-item {
+  content-visibility: visible !important;
+  contain: none !important;
+  contain-intrinsic-size: auto !important;
+}
+
+.app-shell--inbox .thread-day-divider,
+.app-shell--inbox .thread-history-control,
+.app-shell--inbox .thread-message-item.is-jump-highlight {
+  content-visibility: visible !important;
+  contain: none !important;
+}
+
+.app-shell--inbox .conv-render-sentinel {
+  width: 100% !important;
+  height: 1px !important;
+  min-height: 1px !important;
+  pointer-events: none !important;
+}
+
+.app-shell--inbox .thread-message-item .msg-row.is-inbound {
+  display: grid !important;
+  grid-template-columns: 28px minmax(0, 700px) !important;
+  align-items: start !important;
+  justify-content: start !important;
+  column-gap: 4px !important;
+}
+
+.app-shell--inbox .thread-message-item .msg-row.is-inbound > .msg-avatar-wrap,
+.app-shell--inbox .thread-message-item .msg-row.is-inbound > .msg-avatar-spacer {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  align-self: start !important;
+  justify-self: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.app-shell--inbox .thread-message-item .msg-row.is-inbound > .msg-avatar-wrap .msg-avatar {
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+}
+
+.app-shell--inbox .thread-message-item .msg-row.is-inbound > .msg-avatar-spacer {
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+.app-shell--inbox .thread-message-item .msg-row.is-inbound > .msg-inbound {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  align-self: start !important;
+  justify-self: start !important;
+}
+
+.app-shell--inbox .thread-message-item .msg-row.is-outbound {
+  display: flex !important;
+  justify-content: flex-end !important;
+}
+
+.app-shell--inbox .thread-message-item :is(.msg-inbound, .msg-outbound) {
+  max-width: min(76%, 700px) !important;
+}
+
+@media (min-width: 1121px) {
+  .app-shell--inbox .thread-messages {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .app-shell--inbox .thread-messages {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  .app-shell--inbox .thread-message-item .msg-row.is-inbound {
+    grid-template-columns: 26px minmax(0, 1fr) !important;
+    column-gap: 4px !important;
+  }
+
+  .app-shell--inbox .thread-message-item :is(.msg-inbound, .msg-outbound) {
+    max-width: calc(100% - 34px) !important;
+  }
+}
+
+/* Conversation list polish */
+.app-shell--inbox .conv-header {
+  gap: 8px !important;
+  padding: 10px 12px 9px !important;
+}
+
+.app-shell--inbox .conv-wa-titlebar {
+  min-height: 42px !important;
+}
+
+.app-shell--inbox .conv-elevax-name-logo .elevax-logo-wordmark-image {
+  max-width: 126px !important;
+  max-height: 30px !important;
+}
+
+.app-shell--inbox .conv-wa-actions {
+  gap: 6px !important;
+}
+
+.app-shell--inbox .conv-wa-actions :where(button, [role="button"]),
+.app-shell--inbox .conv-wa-icon-button,
+.app-shell--inbox .conv-header-collapse-toggle {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  border-radius: 12px !important;
+}
+
+.app-shell--inbox .conv-search-shell {
+  gap: 8px !important;
+}
+
+.app-shell--inbox .conv-search .inp-wrap {
+  min-height: 40px !important;
+  height: 40px !important;
+  border-radius: 20px !important;
+}
+
+.app-shell--inbox .conv-search .inp {
+  height: 40px !important;
+  font-size: 14px !important;
+}
+
+.app-shell--inbox .conv-wa-filter-row {
+  gap: 7px !important;
+}
+
+.app-shell--inbox .conv-quick-filters {
+  gap: 6px !important;
+  padding: 0 !important;
+}
+
+.app-shell--inbox .conv-filter-pill {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  line-height: 1 !important;
+}
+
+.app-shell--inbox .conv-filter-pill span {
+  min-width: 20px !important;
+  height: 20px !important;
+  padding: 0 6px !important;
+  font-size: 11px !important;
+}
+
+.app-shell--inbox .conv-filter-selectors {
+  gap: 7px !important;
+}
+
+.app-shell--inbox .conv-filter-selectors :where(button, .sel, [role="combobox"]) {
+  min-height: 36px !important;
+  height: 36px !important;
+  border-radius: 18px !important;
+  font-size: 13px !important;
+}
+
+.app-shell--inbox .conv-list {
+  padding: 0 !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(0, 168, 132, 0.48) transparent !important;
+}
+
+.app-shell--inbox .conv-list::-webkit-scrollbar {
+  width: 5px !important;
+}
+
+.app-shell--inbox .conv-list::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+.app-shell--inbox .conv-list::-webkit-scrollbar-thumb {
+  border-radius: 999px !important;
+  background: rgba(0, 168, 132, 0.38) !important;
+}
+
+.app-shell--inbox .conv-list:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 168, 132, 0.62) !important;
+}
+
+.app-shell--inbox .conv-item {
+  display: grid !important;
+  grid-template-columns: 52px minmax(0, 1fr) 74px 24px !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 82px !important;
+  padding: 8px 10px 8px 14px !important;
+  border-bottom: 1px solid rgba(134, 150, 160, 0.14) !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+.app-shell--inbox .conv-item.has-owner-tag {
+  min-height: 90px !important;
+}
+
+.app-shell--inbox .conv-item:hover,
+.app-shell--inbox .conv-item:focus-visible {
+  background: rgba(233, 237, 239, 0.045) !important;
+}
+
+.app-shell--inbox .conv-item.active {
+  background: rgba(0, 168, 132, 0.11) !important;
+  box-shadow: inset 3px 0 0 #00a884 !important;
+}
+
+.app-shell--inbox .conv-item.active::before,
+.app-shell--inbox .conv-item:hover::before,
+.app-shell--inbox .conv-item:focus-visible::before {
+  opacity: 0 !important;
+}
+
+.app-shell--inbox .conv-avatar,
+.app-shell--inbox .conv-avatar.ui-avatar--md {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #17232b !important;
+  box-shadow: none !important;
+}
+
+.app-shell--inbox .conv-avatar .ui-avatar__image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.app-shell--inbox .conv-avatar .ui-avatar__fallback {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+.app-shell--inbox .conv-body,
+.app-shell--inbox .conv-copy {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.app-shell--inbox .conv-copy {
+  gap: 3px !important;
+}
+
+.app-shell--inbox .conv-name {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  color: #f2f6f7 !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  line-height: 1.2 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.app-shell--inbox .conv-preview {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  color: rgba(174, 186, 193, 0.78) !important;
+  font-size: 12.5px !important;
+  line-height: 1.25 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.app-shell--inbox .conv-preview-media {
+  color: #8ccdf8 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+.app-shell--inbox .conv-owner-tag {
+  width: fit-content !important;
+  max-width: min(160px, 100%) !important;
+  height: 20px !important;
+  margin-top: 2px !important;
+  padding: 0 8px !important;
+  font-size: 11px !important;
+  overflow: hidden !important;
+}
+
+.app-shell--inbox .conv-owner-tag__name {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.app-shell--inbox .conv-meta {
+  display: flex !important;
+  min-width: 70px !important;
+  height: 100% !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  overflow: visible !important;
+}
+
+.app-shell--inbox .conv-time {
+  color: #00c99f !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+}
+
+.app-shell--inbox .conv-badges {
+  gap: 5px !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+  max-width: none !important;
+  min-width: max-content !important;
+  overflow: visible !important;
+}
+
+.app-shell--inbox .nbadge,
+.app-shell--inbox .conv-wait-badge,
+.app-shell--inbox .conv-state-badge {
+  min-width: 24px !important;
+  height: 22px !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 0 7px !important;
+  box-shadow: none !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+
+.app-shell--inbox .conv-wait-badge {
+  display: inline-flex !important;
+  width: max-content !important;
+  min-width: 46px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  line-height: 1 !important;
+  color: #b7f7d1 !important;
+  background: rgba(0, 168, 132, 0.18) !important;
+}
+
+.app-shell--inbox .conv-wait-badge svg {
+  flex: 0 0 auto !important;
+}
+
+.app-shell--inbox .conv-wait-badge--warn {
+  color: #f7d66b !important;
+  background: rgba(245, 158, 11, 0.18) !important;
+}
+
+.app-shell--inbox .conv-wait-badge--danger,
+.app-shell--inbox .nbadge--danger {
+  color: #ffd2d2 !important;
+  background: rgba(248, 113, 113, 0.28) !important;
+}
+
+.app-shell--inbox .conv-origin-badge {
+  display: none !important;
+}
+
+.app-shell--inbox .conv-row-menu-trigger {
+  width: 24px !important;
+  height: 32px !important;
+  min-width: 24px !important;
+  align-self: center !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: rgba(174, 186, 193, 0.68) !important;
+  opacity: 0.82 !important;
+}
+
+.app-shell--inbox .conv-row-menu-trigger:hover,
+.app-shell--inbox .conv-row-menu-trigger:focus-visible,
+.app-shell--inbox .conv-item:hover .conv-row-menu-trigger,
+.app-shell--inbox .conv-item:focus-within .conv-row-menu-trigger {
+  color: #e9edef !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 860px) {
+  .app-shell--inbox .conv-header {
+    padding: 9px 10px 8px !important;
+  }
+
+  .app-shell--inbox .conv-item {
+    grid-template-columns: 48px minmax(0, 1fr) 66px 22px !important;
+    min-height: 76px !important;
+    padding: 7px 8px 7px 10px !important;
+  }
+
+  .app-shell--inbox .conv-item.has-owner-tag {
+    min-height: 84px !important;
+  }
+
+  .app-shell--inbox .conv-avatar,
+  .app-shell--inbox .conv-avatar.ui-avatar--md {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+  }
+
+  .app-shell--inbox .conv-meta {
+    min-width: 62px !important;
+  }
+
+  .app-shell--inbox .conv-wait-badge {
+    min-width: 42px !important;
+    padding: 0 6px !important;
+  }
+}

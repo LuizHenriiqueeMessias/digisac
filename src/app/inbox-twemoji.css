@@ -1,0 +1,59 @@
+/*
+ * Twemoji COLR color font from Mozilla — provides consistent
+ * WhatsApp-like emoji rendering across every OS/browser.
+ *
+ * Without this, emojis on Linux render via Noto Color Emoji, on
+ * Windows via Segoe UI Emoji, on macOS via Apple Color Emoji. Each
+ * looks different from WhatsApp. Twemoji is the closest open-source
+ * equivalent to Apple's set (which is what WhatsApp Web uses).
+ *
+ * The font is fetched from jsdelivr's mirror of github.com/mozilla/twemoji-colr
+ * (MIT license). `font-display: swap` prevents render blocking — text
+ * shows immediately with the system emoji font while Twemoji loads,
+ * then swaps in once the download completes.
+ *
+ * The unicode-range constraint tells the browser to only fetch this
+ * font when an emoji glyph is needed, so plain text loads zero bytes
+ * extra.
+ */
+@font-face {
+  font-family: 'Twemoji Mozilla';
+  src: url('https://cdn.jsdelivr.net/gh/mozilla/twemoji-colr@v0.7.0/Twemoji.Mozilla.ttf') format('truetype');
+  font-display: swap;
+  unicode-range:
+    U+1F300-1F6FF,  /* Misc symbols & pictographs (most emoji) */
+    U+1F900-1F9FF,  /* Supplemental symbols & pictographs */
+    U+1FA70-1FAFF,  /* Symbols & pictographs extended-A */
+    U+1F600-1F64F,  /* Emoticons */
+    U+2600-26FF,    /* Misc symbols (sun, clouds, etc) */
+    U+2700-27BF,    /* Dingbats */
+    U+1F100-1F2FF,  /* Enclosed alphanumeric & ideographic */
+    U+1F1E6-1F1FF,  /* Regional indicators (flags) */
+    U+200D,         /* Zero-width joiner */
+    U+FE0F,         /* Variation selector */
+    U+1F3FB-1F3FF;  /* Skin-tone modifiers */
+}
+
+/*
+ * Prepend Twemoji to every message-body variant. The browser picks
+ * Twemoji for emoji codepoints and falls through to the system emoji
+ * fonts if Twemoji hasn't loaded yet. Plain letters/digits fall further
+ * through to the existing Inter / Geist Sans / Segoe UI stack — they
+ * NEVER use Twemoji because the unicode-range above only covers emoji.
+ */
+.msg-body,
+.msg-body--with-media,
+.msg-body--emoji-only,
+.msg-body--muted,
+.msg-quoted-body,
+.msg-body--deleted {
+  font-family:
+    'Twemoji Mozilla',
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Noto Color Emoji',
+    Inter,
+    'Geist Sans',
+    'Segoe UI',
+    sans-serif;
+}
